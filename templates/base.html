@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}SoundWaves{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🎸 SoundWaves</h1>
+    <nav>
+      <a href="{{ url_for('index') }}">Головна</a>
+      <a href="{{ url_for('about') }}">Про проект</a>
+      <a href="{{ url_for('history') }}">Історія гурту</a>
+      <a href="{{ url_for('albums') }}">Альбоми</a>
+      {% if 'user' in session %}
+        <span class="sep">|</span>
+        <span>Привіт, {{ session['user'] }}</span>
+        <a href="{{ url_for('logout') }}">Вихід</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Вхід</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes">
+          {% for category, msg in messages %}
+            <div class="flash {{ category }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <p>© SoundWaves — Лабораторна робота з Flask</p>
+  </footer>
+</body>
+</html>

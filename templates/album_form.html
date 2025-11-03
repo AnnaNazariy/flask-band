@@ -1,0 +1,11 @@
+<h2>{{ action }} альбом</h2>
+<form method="POST">
+  <label>Назва:</label><br>
+  <input type="text" name="title" value="{{ album.title if album else '' }}"><br>
+  <label>Рік:</label><br>
+  <input type="text" name="year" value="{{ album.year if album else '' }}"><br>
+  <label>Опис:</label><br>
+  <textarea name="description">{{ album.description if album else '' }}</textarea><br>
+  <button type="submit">{{ action }}</button>
+</form>
+<a href="{{ url_for('albums_list') }}">⬅️ Назад</a>

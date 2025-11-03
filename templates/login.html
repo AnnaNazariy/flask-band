@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Вхід</h2>
+  <form method="post">
+    <p><label>Користувач</label><br><input name="username" required></p>
+    <p><label>Пароль</label><br><input name="password" type="password" required></p>
+    <button type="submit">Увійти</button>
+  </form>
+  <p><small>За замовчуванням: admin / 1234 (міняй на Heroku через змінні оточення)</small></p>
+{% endblock %}
